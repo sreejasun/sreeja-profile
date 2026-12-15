@@ -418,7 +418,9 @@ nav{transition:opacity .2s}
     hwrap.style.transform='';
     Z.dx=mobile?0:(vw-hwrap.offsetWidth)/2-hwrap.offsetLeft;
     if(mobile){ var y0=72+HS.h+30; Z.s=Math.max(.2,Math.min(.44,(vh-y0-18)/vh)); Z.x=(vw-Z.s*vw)/2; Z.y=y0; cue.style.top=(y0-34)+'px'; cue.style.bottom='auto'; }
-    else{ var w0=Math.min(.48*vw,.6*vw); Z.s=w0/vw; Z.x=.6*vw-w0/2; Z.y=(vh-Z.s*vh)/2-.04*vh; cue.style.top=''; cue.style.bottom=''; }
+    else{ // laptop (incl. its wider base) sits fully to the right of her, never overlapping
+      var avR=HS.x+HS.h*ASP+.03*vw, room0=vw*.98-avR, w0=Math.min(.48*vw,room0/1.2); Z.s=w0/vw;
+      Z.x=avR+.09*w0+(room0-w0*1.18)/2; Z.y=(vh-Z.s*vh)/2-.04*vh; cue.style.top=''; cue.style.bottom=''; }
   }
   function introSay(){ return mobile?'Hi! I\'m Sreeja 👋':'Hi! I\'m Sreeja 👋 Scroll to peek inside my laptop'; }
   // zoom into the laptop screen: the screen *is* the hero section, scaled down
